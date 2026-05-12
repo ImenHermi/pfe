@@ -1,0 +1,838 @@
+<div class="inc-layout" [class.sidebar-collapsed]="!sidebarOpen">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar" [class.collapsed]="!sidebarOpen">
+    <div class="sb-logo">
+      <div class="sb-logo-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="sb-logo-text">S2T</span>
+      <span class="sb-logo-badge">Incubateur</span>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section">Espace</div>
+      <button class="nav-item" [class.active]="page==='dashboard'"   (click)="go('dashboard')">
+        <span class="ni-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+        <span class="ni-label">Dashboard</span>
+      </button>
+      <button class="nav-item" [class.active]="page==='startups'"    (click)="go('startups')">
+        <span class="ni-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="ni-label">Startups</span>
+      </button>
+      <button class="nav-item" [class.active]="page==='programme'"   (click)="go('programme')">
+        <span class="ni-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <span class="ni-label">Programme</span>
+      </button>
+      <button class="nav-item" [class.active]="page==='documents'"   (click)="go('documents')">
+        <span class="ni-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+        <span class="ni-label">Documents</span>
+      </button>
+      <button class="nav-item" [class.active]="page==='evaluations'" (click)="go('evaluations')">
+        <span class="ni-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <span class="ni-label">Évaluations</span>
+      </button>
+      <button class="nav-item" [class.active]="page==='messages'"    (click)="go('messages')">
+        <span class="ni-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="ni-label">Messagerie</span>
+        <span class="ni-badge" *ngIf="unreadCount>0">{{ unreadCount }}</span>
+      </button>
+    </nav>
+    <div class="sb-footer">
+      <div class="sb-user-inner">
+        <div class="sb-av">{{ currentUser.initials }}</div>
+        <div style="flex:1;min-width:0">
+          <div class="sb-user-name">{{ currentUser.name }}</div>
+          <div class="sb-user-role">{{ currentUser.role }}</div>
+        </div>
+        <button class="sb-logout-btn" (click)="logout()" title="Déconnexion">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="tb-toggle" (click)="toggleSb()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="breadcrumb">
+          <a (click)="go('dashboard')">S2T</a>
+          <span class="bc-sep">›</span>
+          <span class="bc-cur">{{ page==='dashboard'?'Dashboard':page==='startups'?'Startups':page==='programme'?'Programme':page==='documents'?'Documents':page==='evaluations'?'Évaluations':'Messagerie' }}</span>
+        </div>
+      </div>
+      <div class="tb-right">
+        <button class="tb-icon-btn" (click)="go('messages')" title="Messagerie">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <div class="tb-notif-dot" *ngIf="unreadCount>0"></div>
+        </button>
+        <div class="tb-user-wrap">
+          <div class="tb-avatar" (click)="showUserMenu=!showUserMenu">{{ currentUser.initials }}</div>
+          <div class="user-dropdown" *ngIf="showUserMenu" (click)="$event.stopPropagation()">
+            <div class="udrop-info"><div class="udrop-name">{{ currentUser.name }}</div><div class="udrop-email">{{ currentUser.email }}</div></div>
+            <div class="udrop-divider"></div>
+            <button class="udrop-item danger" (click)="logout()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Déconnexion
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content" (click)="closeDrops()">
+
+      <!-- ══════ DASHBOARD ══════ -->
+      <div *ngIf="page==='dashboard'" class="page-wrap">
+        <div class="ph">
+          <div>
+            <div class="ph-title">Dashboard</div>
+            <div class="ph-sub">Bienvenue, {{ currentUser.name }} · {{ upcomingEvents.length }} événement(s) à venir</div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-secondary btn-sm" (click)="go('programme')">Voir programme →</button>
+            <button class="btn btn-primary btn-sm" (click)="go('startups');openAdd()">+ Startup</button>
+          </div>
+        </div>
+
+        <div class="rdv-banner" *ngIf="upcomingRdv">
+          <span class="rdv-ic">📅</span>
+          <div class="rdv-body">
+            <div class="rdv-ttl">{{ upcomingRdv.titre }}</div>
+            <div class="rdv-sub">{{ upcomingRdv.day }} {{ upcomingRdv.month }} · {{ upcomingRdv.heureDebut }}–{{ upcomingRdv.heureFin }}<span *ngIf="upcomingRdv.lieu"> · {{ upcomingRdv.lieu }}</span></div>
+          </div>
+          <div class="rdv-cnt">{{ rdvDaysLeft===0?'Aujourd\'hui':rdvDaysLeft+'j' }}</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card purple" (click)="go('startups')">
+            <div class="stat-icon">🚀</div>
+            <div class="stat-body"><div class="stat-value">{{ stats.startupsActives }}</div><div class="stat-label">Startups actives</div></div>
+            <span class="stat-badge">+12%</span>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-body"><div class="stat-value">{{ stats.startupsEnAttente }}</div><div class="stat-label">En attente</div></div>
+            <span class="stat-badge">-3%</span>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">✅</div>
+            <div class="stat-body"><div class="stat-value">{{ stats.startupsTerminees }}</div><div class="stat-label">Terminées</div></div>
+            <span class="stat-badge">+8%</span>
+          </div>
+          <div class="stat-card blue" (click)="go('programme')">
+            <div class="stat-icon">📋</div>
+            <div class="stat-body"><div class="stat-value">{{ phases.length }}</div><div class="stat-label">Phases programme</div></div>
+            <span class="stat-badge">actif</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Activité récente</span>
+              <a class="card-link" (click)="go('startups')">Voir tout →</a>
+            </div>
+            <div class="card-body">
+              <div class="card-empty" *ngIf="activites.length===0">Aucune activité récente</div>
+              <div class="act-list" *ngIf="activites.length>0">
+                <div class="act-item" *ngFor="let a of activites">
+                  <div class="act-dot" [style.background]="a.couleur||'#7c3aed'"></div>
+                  <div style="flex:1"><div class="act-txt">{{ a.texte }}</div><div class="act-time">{{ a.createdAt }}</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Prochains événements</span>
+              <a class="card-link" (click)="go('programme')">Voir tout →</a>
+            </div>
+            <div class="card-body">
+              <div class="card-empty" *ngIf="upcomingEvents.length===0">Aucun événement à venir</div>
+              <div class="ev-list" *ngIf="upcomingEvents.length>0">
+                <div class="ev-item" *ngFor="let e of upcomingEvents">
+                  <div class="ev-date"><span class="ev-day">{{ e.day }}</span><span class="ev-mo">{{ e.month }}</span></div>
+                  <div class="ev-body"><div class="ev-ttl">{{ e.titre }}</div><div class="ev-time">{{ e.heureDebut }} – {{ e.heureFin }}</div></div>
+                  <span class="ev-type" [ngClass]="e.type">{{ e.typeLabel }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" *ngIf="stats.secteurs && stats.secteurs.length>0">
+          <div class="card-header"><span class="card-title">Répartition par secteur</span></div>
+          <div class="card-body">
+            <div class="sector-list">
+              <div class="sector-row" *ngFor="let s of stats.secteurs">
+                <span class="sector-name">{{ s.name }}</span>
+                <div class="sector-track"><div class="sector-fill" [style.width]="s.pct+'%'"></div></div>
+                <span class="sector-pct">{{ s.pct }}%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════ STARTUPS ══════ -->
+      <div *ngIf="page==='startups'" class="page-wrap">
+        <div class="ph">
+          <div>
+            <div class="back-bar">
+              <button class="back-btn" (click)="go('dashboard')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                Retour
+              </button>
+            </div>
+            <div class="ph-title">Startups</div>
+            <div class="ph-sub">{{ stats.totalStartups }} startup(s) · {{ filteredStartups.length }} affichée(s)</div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-secondary btn-sm" (click)="exportCSV()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+            <button class="btn btn-primary btn-sm" (click)="openAdd()">+ Ajouter</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="filter-group">
+              <button class="ftab" *ngFor="let f of filterOptions" [class.active]="activeFilter===f.key" (click)="setFilter(f.key)">
+                {{ f.label }} <span class="ftab-count">{{ getFilterCount(f.key) }}</span>
+              </button>
+            </div>
+            <div class="search-wrap">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Rechercher startup, fondateur..." [(ngModel)]="searchQuery" (input)="applyFilters()"/>
+              <button *ngIf="searchQuery" (click)="clearSearch()" class="search-clear">✕</button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th class="sort" (click)="sortBy('nom')">Startup <span class="sort-ic" [class.on]="sortField==='nom'">⇅</span></th>
+                  <th>Secteur</th>
+                  <th class="sort" (click)="sortBy('progress')">Phase <span class="sort-ic" [class.on]="sortField==='progress'">⇅</span></th>
+                  <th class="sort" (click)="sortBy('aiScore')">Score IA <span class="sort-ic" [class.on]="sortField==='aiScore'">⇅</span></th>
+                  <th>Statut</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let s of paged; trackBy:trackById">
+                  <td>
+                    <div class="sc" (click)="openView(s)">
+                      <div class="sc-av" [style.background]="s.couleur">{{ s.initiales }}</div>
+                      <div><div class="sc-name">{{ s.nom }}</div><div class="sc-sub">{{ s.fondateur }}</div></div>
+                    </div>
+                  </td>
+                  <td><span class="tag tag-purple">{{ s.secteur }}</span></td>
+                  <td>
+                    <div class="prog-cell">
+                      <div class="prog-head"><span class="prog-lbl">{{ s.phase }}</span><span class="prog-pct">{{ s.progress }}%</span></div>
+                      <div class="prog-bar"><div class="prog-fill" [ngClass]="sc(s.progress)" [style.width]="s.progress+'%'"></div></div>
+                    </div>
+                  </td>
+                  <td><div class="score-ring" [ngClass]="'ring-'+sc(s.aiScore)">{{ s.aiScore }}</div></td>
+                  <td><span class="pill" [ngClass]="s.statut">{{ s.statusLabel }}</span></td>
+                  <td>
+                    <div class="row-acts">
+                      <button class="ia-btn" title="Voir"      (click)="openView(s)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                      <button class="ia-btn" title="Modifier"  (click)="openEdit(s)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="ia-btn" title="Messagerie"(click)="go('messages')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+                      <button class="ia-btn danger" title="Supprimer" (click)="openDel(s)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="paged.length===0"><td colspan="6" class="card-empty">Aucune startup trouvée</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-foot">
+            <span class="tbl-count">{{ filteredStartups.length }} résultat(s) · page {{ currentPage }}/{{ totalPages }}</span>
+            <div class="pag">
+              <button class="pag-btn" [disabled]="currentPage===1" (click)="gotoPage(1)">«</button>
+              <button class="pag-btn" [disabled]="currentPage===1" (click)="prevPage()">‹</button>
+              <button class="pag-btn" *ngFor="let p of pageNums" [class.on]="p===currentPage" (click)="gotoPage(p)">{{ p }}</button>
+              <button class="pag-btn" [disabled]="currentPage===totalPages" (click)="nextPage()">›</button>
+              <button class="pag-btn" [disabled]="currentPage===totalPages" (click)="gotoPage(totalPages)">»</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════ PROGRAMME ══════ -->
+      <div *ngIf="page==='programme'" class="page-wrap">
+        <div class="ph">
+          <div>
+            <div class="back-bar">
+              <button class="back-btn" (click)="go('dashboard')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                Retour
+              </button>
+            </div>
+            <div class="ph-title">Programme d'incubation</div>
+            <div class="ph-sub">{{ phases.length }} phases · gérez le parcours des porteurs</div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-secondary btn-sm" (click)="toggleProg()">{{ programmeStatut==='actif'?'⏸ Désactiver':'▶ Activer' }}</button>
+            <button class="btn btn-secondary btn-sm" (click)="openEvModal()">+ Événement</button>
+            <button class="btn btn-primary btn-sm" (click)="openAddPhase()">+ Phase</button>
+          </div>
+        </div>
+
+        <div class="rdv-banner" *ngIf="upcomingRdv">
+          <span class="rdv-ic">📅</span>
+          <div class="rdv-body"><div class="rdv-ttl">{{ upcomingRdv.titre }}</div><div class="rdv-sub">{{ upcomingRdv.day }} {{ upcomingRdv.month }} · {{ upcomingRdv.heureDebut }}–{{ upcomingRdv.heureFin }}</div></div>
+          <div class="rdv-cnt">{{ rdvDaysLeft===0?'Aujourd\'hui':'dans '+rdvDaysLeft+'j' }}</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="card-title">Phases du programme</span>
+              <span class="prog-pill" [ngClass]="programmeStatut">{{ programmeStatut==='actif'?'Actif':'Inactif' }}</span>
+            </div>
+            <button class="btn btn-primary btn-sm" (click)="openAddPhase()">+ Ajouter une phase</button>
+          </div>
+          <div class="card-body">
+            <p style="font-size:12px;color:#a78bfa;margin-bottom:14px">Les porteurs voient ce programme dans leur espace.</p>
+            <div class="phases-track">
+              <div class="phase-card" *ngFor="let p of phases; let i=index; trackBy:trackByPhId" [style.border-top-color]="p.couleur">
+                <div class="phase-num" [style.background]="p.couleur">{{ p.numero }}</div>
+                <div class="phase-mo">{{ p.mois }}</div>
+                <span class="phase-ic">{{ p.icone }}</span>
+                <div class="phase-ttl">{{ p.titre }}</div>
+                <div class="phase-desc">{{ p.description }}</div>
+                <div class="phase-foot">
+                  <div class="phase-nav">
+                    <button class="phase-nav-btn" [disabled]="i===0" (click)="movePhase(i,-1)">‹</button>
+                    <button class="phase-nav-btn" [disabled]="i===phases.length-1" (click)="movePhase(i,1)">›</button>
+                  </div>
+                  <div class="phase-acts">
+                    <button class="ia-btn" (click)="openEditPhase(p)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ia-btn danger" (click)="openDelPhase(p)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+                  </div>
+                </div>
+              </div>
+              <button class="phase-add" (click)="openAddPhase()">
+                <div class="phase-add-ic">+</div>
+                Nouvelle phase
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Événements & Rendez-vous</span>
+            <button class="btn btn-primary btn-sm" (click)="openEvModal()">+ Ajouter</button>
+          </div>
+          <div class="card-body">
+            <div class="card-empty" *ngIf="allEvents.length===0">Aucun événement planifié.</div>
+            <div class="ev-list" *ngIf="allEvents.length>0">
+              <div class="ev-item" *ngFor="let e of allEvents">
+                <div class="ev-date"><span class="ev-day">{{ e.day }}</span><span class="ev-mo">{{ e.month }}</span></div>
+                <div class="ev-body"><div class="ev-ttl">{{ e.titre }}</div><div class="ev-time">{{ e.heureDebut }} – {{ e.heureFin }}<span *ngIf="e.lieu"> · {{ e.lieu }}</span></div></div>
+                <span class="ev-type" [ngClass]="e.type">{{ e.typeLabel }}</span>
+                <button class="ia-btn danger" (click)="delEv(e.id)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PAGE DOCUMENTS ══ remplace le bloc *ngIf="page==='documents'" dans votre HTML ══ -->
+<div *ngIf="page==='documents'" class="page-wrap">
+  <div class="ph">
+    <div>
+      <div class="back-bar">
+        <button class="back-btn" (click)="go('dashboard')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          Retour
+        </button>
+      </div>
+      <div class="ph-title">Documents</div>
+      <div class="ph-sub">{{ documents.length }} document(s) · visibles par les porteurs</div>
+    </div>
+  </div>
+
+  <!-- Zone upload -->
+  <div class="doc-upload-card"
+    [class.doc-dragging]="isDragging"
+    (dragover)="$event.preventDefault(); isDragging=true"
+    (dragleave)="isDragging=false"
+    (drop)="onDrop($event)">
+
+    <div class="doc-upload-inner">
+      <div class="doc-upload-icon-wrap">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <div class="doc-upload-texts">
+        <span class="doc-upload-title">Glissez vos fichiers ici</span>
+        <span class="doc-upload-sub">PDF, Word, Excel, Images — max 10 MB</span>
+      </div>
+      <label class="btn btn-primary btn-sm" style="cursor:pointer">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Choisir un fichier
+        <input type="file" hidden
+          accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif,.zip,.rar,.txt"
+          (change)="onFileSelected($event)" />
+      </label>
+    </div>
+
+    <!-- Barre de progression réelle -->
+    <div class="doc-progress-wrap" *ngIf="isUploading">
+      <div class="doc-progress-header">
+        <span class="doc-progress-name">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+          {{ uploadFileName }}
+        </span>
+        <span class="doc-progress-pct">{{ uploadProgress }}%</span>
+      </div>
+      <div class="doc-progress-track">
+        <div class="doc-progress-fill" [style.width]="uploadProgress + '%'"></div>
+      </div>
+      <span class="doc-progress-status">
+        {{ uploadProgress < 100 ? 'Upload en cours...' : 'Finalisation...' }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Filtres + liste -->
+  <div class="card">
+    <div class="card-header">
+      <div class="filter-group">
+        <button class="ftab" [class.active]="docFilter==='tous'"   (click)="setDocF('tous')">
+          Tous <span class="ftab-count">{{ documents.length }}</span>
+        </button>
+        <button class="ftab" [class.active]="docFilter==='soumis'" (click)="setDocF('soumis')">
+          Soumis <span class="ftab-count">{{ countDocByStatut('soumis') }}</span>
+        </button>
+        <button class="ftab" [class.active]="docFilter==='valide'" (click)="setDocF('valide')">
+          Validés <span class="ftab-count">{{ countDocByStatut('valide') }}</span>
+        </button>
+        <button class="ftab" [class.active]="docFilter==='rejete'" (click)="setDocF('rejete')">
+          Rejetés <span class="ftab-count">{{ countDocByStatut('rejete') }}</span>
+        </button>
+      </div>
+      <div class="search-wrap">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Rechercher un document..." [(ngModel)]="docSearch" (input)="filterDocuments()"/>
+        <button *ngIf="docSearch" (click)="docSearch=''; filterDocuments()" class="search-clear">✕</button>
+      </div>
+    </div>
+
+    <!-- Empty -->
+    <div class="doc-empty-state" *ngIf="filteredDocuments.length===0 && !isLoading">
+      <div class="doc-es-icon">📂</div>
+      <div class="doc-es-title">Aucun document</div>
+      <div class="doc-es-sub">{{ docSearch ? 'Aucun résultat pour "'+docSearch+'"' : 'Uploadez votre premier fichier ci-dessus.' }}</div>
+    </div>
+
+    <!-- Loading -->
+    <div class="doc-empty-state" *ngIf="isLoading">
+      <div class="doc-loader"></div>
+      <div class="doc-es-sub" style="margin-top:12px">Chargement...</div>
+    </div>
+
+    <!-- Liste -->
+    <div class="doc-list" *ngIf="filteredDocuments.length>0 && !isLoading">
+      <div class="doc-row" *ngFor="let d of filteredDocuments">
+
+        <!-- Type badge + icône -->
+        <div class="doc-type-badge" [ngClass]="getDocTypeClass(d.type)">
+          <span class="doc-type-emoji">{{ docIcon(d.type) }}</span>
+          <span class="doc-type-ext">{{ d.type }}</span>
+        </div>
+
+        <!-- Nom + méta -->
+        <div class="doc-row-body">
+          <div class="doc-row-name">{{ d.nom }}</div>
+          <div class="doc-row-meta">
+            <span *ngIf="d.startupNom && d.startupNom!=='-'" class="doc-meta-chip chip-purple">
+              🚀 {{ d.startupNom }}
+            </span>
+            <span class="doc-meta-chip chip-gray">📅 {{ d.uploadedAt }}</span>
+            <span class="doc-meta-chip chip-gray">💾 {{ d.taille }}</span>
+          </div>
+        </div>
+
+        <!-- Statut select coloré -->
+        <select class="doc-stat-select" [ngClass]="'dss-'+d.statut" [value]="d.statut"
+          (change)="updateDocStat(d.id, $any($event.target).value)">
+          <option value="soumis">📤 Soumis</option>
+          <option value="en_attente">⏳ En attente</option>
+          <option value="valide">✅ Validé</option>
+          <option value="rejete">❌ Rejeté</option>
+        </select>
+
+        <!-- Actions -->
+        <div class="doc-row-actions">
+          <button class="ia-btn" title="Télécharger" (click)="downloadDoc(d)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </button>
+          <button class="ia-btn danger" title="Supprimer" (click)="confirmDelDoc(d)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14H6L5 6"/>
+              <path d="M10 11v6"/><path d="M14 11v6"/>
+              <path d="M9 6V4h6v2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL CONFIRMATION SUPPRESSION DOC ══ -->
+<div class="overlay" *ngIf="showDocDeleteModal" (click)="showDocDeleteModal=false">
+  <div class="modal sm" (click)="$event.stopPropagation()">
+    <div class="mod-head">
+      <div class="mod-title">Supprimer le document</div>
+      <button class="mod-close" (click)="showDocDeleteModal=false">✕</button>
+    </div>
+    <div class="mod-body">
+      <div class="del-warn">
+        <div class="del-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14H6L5 6"/>
+            <path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+          </svg>
+        </div>
+        <p class="del-msg">
+          Supprimer <strong>« {{ docToDelete?.nom }} »</strong> ?<br>
+          Le fichier sera définitivement supprimé du serveur.
+        </p>
+      </div>
+    </div>
+    <div class="mod-foot">
+      <button class="btn btn-secondary" (click)="showDocDeleteModal=false">Annuler</button>
+      <button class="btn btn-danger" (click)="delDocConfirmed()" [disabled]="isDeletingDoc">
+        <span *ngIf="isDeletingDoc" class="spin"></span>
+        {{ isDeletingDoc ? 'Suppression...' : 'Supprimer' }}
+      </button>
+    </div>
+  </div>
+</div>
+      <!-- ══════ ÉVALUATIONS ══════ -->
+      <div *ngIf="page==='evaluations'" class="page-wrap">
+        <div class="ph">
+          <div>
+            <div class="back-bar">
+              <button class="back-btn" (click)="go('dashboard')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                Retour
+              </button>
+            </div>
+            <div class="ph-title">Évaluations IA</div>
+          </div>
+          <button class="btn btn-primary btn-sm" (click)="openEvalM()">+ Nouvelle évaluation</button>
+        </div>
+        <div class="card">
+          <div class="card-empty" *ngIf="evaluations.length===0">Aucune évaluation. Cliquez sur "+ Nouvelle évaluation".</div>
+          <div class="tbl-wrap" *ngIf="evaluations.length>0">
+            <table class="tbl">
+              <thead><tr><th>Startup</th><th>IA</th><th>Marché</th><th>Équipe</th><th>Tech</th><th>Finance</th><th>Moy.</th><th>Date</th><th></th></tr></thead>
+              <tbody>
+                <tr *ngFor="let e of evaluations">
+                  <td><span class="sc-name">{{ e.startupNom }}</span></td>
+                  <td><div class="score-ring" [ngClass]="'ring-'+sc(e.scoreIA)">{{ e.scoreIA }}</div></td>
+                  <td style="color:#374151">{{ e.scoreMarket }}</td>
+                  <td style="color:#374151">{{ e.scoreTeam }}</td>
+                  <td style="color:#374151">{{ e.scoreTech }}</td>
+                  <td style="color:#374151">{{ e.scoreFinance }}</td>
+                  <td><strong [ngClass]="'score-num '+sc(avg(e))">{{ avg(e) }}</strong></td>
+                  <td style="color:#a78bfa;font-size:12px">{{ e.createdAt }}</td>
+                  <td><div class="row-acts" style="opacity:1"><button class="ia-btn danger" (click)="delEval(e.id)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════ MESSAGES ══════ -->
+      <div *ngIf="page==='messages'" class="page-wrap messages-page">
+        <div class="ph" style="margin-bottom:0">
+          <div>
+            <div class="back-bar">
+              <button class="back-btn" (click)="go('dashboard')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                Retour
+              </button>
+            </div>
+            <div class="ph-title">Messagerie</div>
+            <div class="ph-sub">Communiquez avec porteurs et experts.</div>
+          </div>
+        </div>
+
+        <!-- Messages layout plein écran -->
+        <div class="msg-layout">
+          <!-- Contacts -->
+          <div class="contacts-col">
+            <div class="contacts-head">
+              <span>Conversations</span>
+              <span style="font-size:12px;color:#c4b5fd;font-weight:400">{{ contacts.length }}</span>
+            </div>
+            <div class="contacts-search">
+              <div class="search-wrap" style="width:100%">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" placeholder="Chercher..." style="width:100%"/>
+              </div>
+            </div>
+            <div class="contacts-filter">
+              <button class="cf-btn" [class.on]="contactFilter==='tous'"    (click)="setCF('tous')">Tous</button>
+              <button class="cf-btn" [class.on]="contactFilter==='porteur'" (click)="setCF('porteur')">Porteurs</button>
+              <button class="cf-btn" [class.on]="contactFilter==='expert'"  (click)="setCF('expert')">Experts</button>
+            </div>
+            <div class="contacts-list">
+              <div class="card-empty" style="padding:24px;font-size:12px" *ngIf="filteredContacts.length===0">Aucune conversation</div>
+              <div class="c-item" *ngFor="let c of filteredContacts" [class.active]="c.email===activeContact" (click)="selectContact(c)">
+                <div class="c-av">{{ c.email.substring(0,2).toUpperCase() }}</div>
+                <div style="flex:1;min-width:0">
+                  <div class="c-name">{{ c.email }}</div>
+                  <span class="c-role" [ngClass]="c.role">{{ c.role }}</span>
+                </div>
+                <div class="c-unread" *ngIf="c.unread>0">{{ c.unread }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat -->
+          <div class="chat-col">
+            <div class="chat-empty" *ngIf="!activeContact">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Sélectionnez une conversation</span>
+              <span style="font-size:12px;color:#e0d7ff">pour commencer à écrire</span>
+            </div>
+            <ng-container *ngIf="activeContact">
+              <div class="chat-head">
+                <div class="c-av">{{ activeContact.substring(0,2).toUpperCase() }}</div>
+                <div>
+                  <div class="chat-head-name">{{ activeContact }}</div>
+                  <div class="chat-head-role">{{ activeContactRole }}</div>
+                </div>
+              </div>
+              <div class="chat-msgs">
+                <div *ngFor="let m of messages" class="msg" [class.mine]="isMine(m)" [class.theirs]="!isMine(m)">
+                  <div class="msg-txt">{{ m.content }}</div>
+                  <div class="msg-time">{{ m.sentAt }}</div>
+                </div>
+              </div>
+              <div class="chat-input">
+                <input type="text" [(ngModel)]="newMessage" (keyup.enter)="sendMsg()" placeholder="Écrire un message..."/>
+                <button class="chat-send" (click)="sendMsg()" [disabled]="!newMessage.trim()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══ MODAL : STARTUP FORM ══ -->
+  <div class="overlay" *ngIf="showFormModal" (click)="closeAll()">
+    <div class="modal md" (click)="$event.stopPropagation()">
+      <div class="mod-head">
+        <div><div class="mod-title">{{ editMode?'Modifier la startup':'Nouvelle startup' }}</div><div class="mod-subtitle" *ngIf="!editMode">Ajoutez une startup au programme</div></div>
+        <button class="mod-close" (click)="showFormModal=false">✕</button>
+      </div>
+      <div class="mod-body">
+        <div class="form">
+          <div class="frow">
+            <div class="fg"><label>Nom <span class="req">*</span></label><input [(ngModel)]="formData.nom" [class.err]="formErrors.nom" placeholder="AgriTech Pro"/><span class="ferr" *ngIf="formErrors.nom">Requis</span></div>
+            <div class="fg"><label>Fondateur <span class="req">*</span></label><input [(ngModel)]="formData.fondateur" [class.err]="formErrors.fondateur" placeholder="Ahmed Ben Ali"/><span class="ferr" *ngIf="formErrors.fondateur">Requis</span></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Secteur</label><select [(ngModel)]="formData.secteur"><option *ngFor="let s of sectorOptions" [value]="s">{{ s }}</option></select></div>
+            <div class="fg"><label>Phase</label><select [(ngModel)]="formData.phase"><option *ngFor="let p of phaseOptions" [value]="p">{{ p }}</option></select></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Score IA (0–100)</label><input type="number" [(ngModel)]="formData.aiScore" min="0" max="100"/></div>
+            <div class="fg"><label>Statut</label><select [(ngModel)]="formData.statut"><option value="actif">Actif</option><option value="en_attente">En attente</option><option value="termine">Terminé</option></select></div>
+          </div>
+          <div class="fg"><label>Progression : <strong style="color:#7c3aed">{{ formData.progress }}%</strong></label><input type="range" [(ngModel)]="formData.progress" min="0" max="100" class="range-in"/></div>
+          <div class="fg"><label>Description</label><textarea [(ngModel)]="formData.description" rows="3" placeholder="Décrivez brièvement la startup..."></textarea></div>
+        </div>
+      </div>
+      <div class="mod-foot">
+        <button class="btn btn-secondary" (click)="showFormModal=false">Annuler</button>
+        <button class="btn btn-primary" (click)="save()" [disabled]="isSaving"><span *ngIf="isSaving" class="spin"></span>{{ isSaving?'Enregistrement...':(editMode?'Mettre à jour':'Ajouter') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL : VIEW ══ -->
+  <div class="overlay" *ngIf="showViewModal" (click)="closeAll()">
+    <div class="modal md" (click)="$event.stopPropagation()" *ngIf="selectedStartup">
+      <div class="mod-head">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="sc-av" style="width:42px;height:42px;border-radius:10px;font-size:14px" [style.background]="selectedStartup.couleur">{{ selectedStartup.initiales }}</div>
+          <div><div class="mod-title">{{ selectedStartup.nom }}</div><div class="mod-subtitle">{{ selectedStartup.fondateur }}</div></div>
+        </div>
+        <button class="mod-close" (click)="showViewModal=false">✕</button>
+      </div>
+      <div class="mod-body">
+        <div class="vw-tags">
+          <span class="pill" [ngClass]="selectedStartup.statut">{{ selectedStartup.statusLabel }}</span>
+          <span class="tag tag-purple">{{ selectedStartup.secteur }}</span>
+          <span class="tag tag-gray">{{ selectedStartup.phase }}</span>
+        </div>
+        <div class="vw-grid">
+          <div class="vw-item"><label>Score IA</label><div class="vw-val" [ngClass]="'score-num '+sc(selectedStartup.aiScore)">{{ selectedStartup.aiScore }}/100</div></div>
+          <div class="vw-item"><label>Progression</label><div class="vw-val">{{ selectedStartup.progress }}%</div></div>
+        </div>
+        <div class="prog-bar" style="height:6px;margin-bottom:14px"><div class="prog-fill" [ngClass]="sc(selectedStartup.progress)" [style.width]="selectedStartup.progress+'%'"></div></div>
+        <p *ngIf="selectedStartup.description" style="font-size:13px;color:#374151;line-height:1.6">{{ selectedStartup.description }}</p>
+      </div>
+      <div class="mod-foot">
+        <button class="btn btn-secondary" (click)="showViewModal=false">Fermer</button>
+        <button class="btn btn-primary" (click)="openEdit(selectedStartup!);showViewModal=false">Modifier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL : DELETE ══ -->
+  <div class="overlay" *ngIf="showDeleteModal" (click)="closeAll()">
+    <div class="modal sm" (click)="$event.stopPropagation()">
+      <div class="mod-head"><div class="mod-title">Supprimer la startup</div><button class="mod-close" (click)="showDeleteModal=false">✕</button></div>
+      <div class="mod-body">
+        <div class="del-warn">
+          <div class="del-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></div>
+          <p class="del-msg">Supprimer <strong>« {{ startupToDelete?.nom }} »</strong> ?<br>Cette action est <span class="del-irr">irréversible</span>.</p>
+        </div>
+      </div>
+      <div class="mod-foot">
+        <button class="btn btn-secondary" (click)="showDeleteModal=false">Annuler</button>
+        <button class="btn btn-danger" (click)="del()" [disabled]="isDeleting"><span *ngIf="isDeleting" class="spin"></span>{{ isDeleting?'...':'Supprimer' }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL : PHASE ══ -->
+  <div class="overlay" *ngIf="showPhaseModal" (click)="closeAll()">
+    <div class="modal md" (click)="$event.stopPropagation()">
+      <div class="mod-head"><div class="mod-title">{{ editPhaseMode?'Modifier la phase':'Nouvelle phase' }}</div><button class="mod-close" (click)="showPhaseModal=false">✕</button></div>
+      <div class="mod-body">
+        <div class="form">
+          <div class="frow">
+            <div class="fg"><label>Titre <span class="req">*</span></label><input [(ngModel)]="phaseForm.titre" placeholder="ex: Business Model"/></div>
+            <div class="fg"><label>Label</label><input [(ngModel)]="phaseForm.mois" placeholder="ex: MOIS 3"/></div>
+          </div>
+          <div class="fg"><label>Description</label><textarea [(ngModel)]="phaseForm.description" rows="3" placeholder="Décrivez cette phase..."></textarea></div>
+          <div class="frow">
+            <div class="fg"><label>Icône</label><div class="icon-grid"><button *ngFor="let ic of iconOptions" class="icon-opt" [class.on]="phaseForm.icone===ic" (click)="phaseForm.icone=ic">{{ ic }}</button></div></div>
+            <div class="fg"><label>Couleur</label><div class="color-grid"><button *ngFor="let c of colorOptions" class="color-opt" [style.background]="c" [class.on]="phaseForm.couleur===c" (click)="phaseForm.couleur=c"></button></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="mod-foot">
+        <button class="btn btn-secondary" (click)="showPhaseModal=false">Annuler</button>
+        <button class="btn btn-primary" (click)="savePhase()" [disabled]="isSavingPhase"><span *ngIf="isSavingPhase" class="spin"></span>{{ isSavingPhase?'...':(editPhaseMode?'Mettre à jour':'Ajouter') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL : DELETE PHASE ══ -->
+  <div class="overlay" *ngIf="showPhaseDeleteModal" (click)="closeAll()">
+    <div class="modal sm" (click)="$event.stopPropagation()">
+      <div class="mod-head"><div class="mod-title">Supprimer la phase</div><button class="mod-close" (click)="showPhaseDeleteModal=false">✕</button></div>
+      <div class="mod-body">
+        <div class="del-warn">
+          <div class="del-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></div>
+          <p class="del-msg">Supprimer <strong>« {{ phaseToDelete?.titre }} »</strong> ?<br>Les phases seront renumérotées automatiquement.</p>
+        </div>
+      </div>
+      <div class="mod-foot">
+        <button class="btn btn-secondary" (click)="showPhaseDeleteModal=false">Annuler</button>
+        <button class="btn btn-danger" (click)="delPhase()">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL : ÉVÉNEMENT ══ -->
+  <div class="overlay" *ngIf="showEventModal" (click)="closeAll()">
+    <div class="modal md" (click)="$event.stopPropagation()">
+      <div class="mod-head"><div class="mod-title">Nouvel événement</div><button class="mod-close" (click)="showEventModal=false">✕</button></div>
+      <div class="mod-body">
+        <div class="form">
+          <div class="frow">
+            <div class="fg"><label>Titre <span class="req">*</span></label><input [(ngModel)]="eventForm.titre" placeholder="Workshop Business Model"/></div>
+            <div class="fg"><label>Type</label><select [(ngModel)]="eventForm.type"><option value="workshop">Workshop</option><option value="pitch">Pitch</option><option value="reunion">Réunion</option><option value="formation">Formation</option></select></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Date <span class="req">*</span></label><input type="date" [(ngModel)]="eventForm.date"/></div>
+            <div class="fg"><label>Lieu</label><input [(ngModel)]="eventForm.lieu" placeholder="Salle A / En ligne"/></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Heure début</label><input type="time" [(ngModel)]="eventForm.heureDebut"/></div>
+            <div class="fg"><label>Heure fin</label><input type="time" [(ngModel)]="eventForm.heureFin"/></div>
+          </div>
+        </div>
+      </div>
+      <div class="mod-foot">
+        <button class="btn btn-secondary" (click)="showEventModal=false">Annuler</button>
+        <button class="btn btn-primary" (click)="saveEv()" [disabled]="isSavingEvent"><span *ngIf="isSavingEvent" class="spin"></span>{{ isSavingEvent?'...':'Créer' }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL : ÉVALUATION ══ -->
+  <div class="overlay" *ngIf="showEvalModal" (click)="closeAll()">
+    <div class="modal md" (click)="$event.stopPropagation()">
+      <div class="mod-head"><div class="mod-title">Nouvelle évaluation</div><button class="mod-close" (click)="showEvalModal=false">✕</button></div>
+      <div class="mod-body">
+        <div class="form">
+          <div class="fg"><label>Startup <span class="req">*</span></label><select [(ngModel)]="evalForm.startupId"><option *ngFor="let s of startups" [value]="s.id">{{ s.nom }}</option></select></div>
+          <div class="frow">
+            <div class="fg"><label>Score IA : <strong style="color:#7c3aed">{{ evalForm.scoreIA }}</strong></label><input type="range" [(ngModel)]="evalForm.scoreIA" min="0" max="100" class="range-in"/></div>
+            <div class="fg"><label>Marché : <strong style="color:#7c3aed">{{ evalForm.scoreMarket }}</strong></label><input type="range" [(ngModel)]="evalForm.scoreMarket" min="0" max="100" class="range-in"/></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Équipe : <strong style="color:#7c3aed">{{ evalForm.scoreTeam }}</strong></label><input type="range" [(ngModel)]="evalForm.scoreTeam" min="0" max="100" class="range-in"/></div>
+            <div class="fg"><label>Tech : <strong style="color:#7c3aed">{{ evalForm.scoreTech }}</strong></label><input type="range" [(ngModel)]="evalForm.scoreTech" min="0" max="100" class="range-in"/></div>
+          </div>
+          <div class="fg"><label>Finance : <strong style="color:#7c3aed">{{ evalForm.scoreFinance }}</strong></label><input type="range" [(ngModel)]="evalForm.scoreFinance" min="0" max="100" class="range-in"/></div>
+          <div class="fg"><label>Commentaire</label><textarea [(ngModel)]="evalForm.commentaire" rows="3" placeholder="Observations..."></textarea></div>
+        </div>
+      </div>
+      <div class="mod-foot">
+        <button class="btn btn-secondary" (click)="showEvalModal=false">Annuler</button>
+        <button class="btn btn-primary" (click)="saveEval()" [disabled]="isSavingEval"><span *ngIf="isSavingEval" class="spin"></span>{{ isSavingEval?'...':'Enregistrer' }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TOASTS ══ -->
+  <div class="toasts">
+    <div class="toast" *ngFor="let t of toasts" [ngClass]="t.type">
+      <span class="toast-msg">{{ t.msg }}</span>
+      <button class="toast-x" (click)="rmToast(t.id)">✕</button>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <button class="fab" (click)="openAdd()" *ngIf="page==='startups'||page==='dashboard'" title="Ajouter une startup">+</button>
+
+</div>

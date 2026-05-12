@@ -1,0 +1,223 @@
+<div class="porteur-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand"></div>
+
+    <nav>
+      <a class="nav-item active" (click)="goTo('/porteur')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+        Tableau de bord
+      </a>
+      <a class="nav-item" (click)="goTo('/porteur/programme')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-2 .9-2 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        Mon programme
+      </a>
+      <a class="nav-item" (click)="goTo('/porteur/documents')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+        Mes documents
+      </a>
+      <a class="nav-item" (click)="goTo('/porteur/evaluations')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Mes évaluations
+      </a>
+      <a class="nav-item" (click)="goTo('/porteur/messages')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        Mes messages
+      </a>
+      <a class="nav-item" (click)="goTo('/porteur/profil')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        Mon profil
+      </a>
+      <a class="nav-item" (click)="goTo('/porteur/parametres')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54A.484.484 0 0 0 14 3h-4a.484.484 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 9.47c-.11.2-.07.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        Paramètres
+      </a>
+    </nav>
+
+    <a class="nav-item logout">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+      Déconnexion
+    </a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+          </svg>
+        </button>
+        <h1>Espace Porteur</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="notif-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span class="notif-badge">3</span>
+        </div>
+        <div class="user-chip">
+          <div class="avatar">P</div>
+          <div class="user-info">
+            <span class="user-name">Porteur</span>
+            <span class="user-role">Startup</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="content">
+
+      <!-- Welcome -->
+      <div class="welcome-card">
+        <div>
+          <h2>Bienvenue, Porteur 👋</h2>
+          <p>Voici l'état d'avancement de votre programme d'incubation.</p>
+        </div>
+        <img src="assets/porteur.png" class="welcome-img" />
+      </div>
+
+      <!-- KPI -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon purple">
+            <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/></svg>
+          </div>
+          <div>
+            <div class="kpi-label">Phase actuelle</div>
+            <div class="kpi-value">{{ currentPhaseName }}</div>
+            <div class="kpi-sub">{{ currentPhaseIndex + 1 }} / {{ phases.length }}</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon pink">
+            <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <div>
+            <div class="kpi-label">Progression</div>
+            <div class="kpi-value">{{ progressPct }}%</div>
+            <div class="progress-bar"><div class="progress-fill" [style.width.%]="progressPct" style="background:#ec4899"></div></div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon green">
+            <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+          <div>
+            <div class="kpi-label">Prochain jalon</div>
+            <div class="kpi-value small">{{ nextJalon }}</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon blue">
+            <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M12 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 12 2zm.5 14.5h-1v-6h1v6zm0-8h-1V7h1v1.5z"/></svg>
+          </div>
+          <div>
+            <div class="kpi-label">Durée totale</div>
+            <div class="kpi-value">{{ phases.length }} mois</div>
+            <div class="kpi-sub">Programme d'incubation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom grid -->
+      <div class="bottom-grid">
+
+        <!-- ══ MON PROGRAMME ══ -->
+        <div class="card">
+          <h3 class="card-title">Mon programme</h3>
+          <div class="phase-list">
+
+            <div class="phase-item"
+                 *ngFor="let phase of phases; let i = index"
+                 [class.active]="i === currentPhaseIndex">
+
+              <div class="phase-num"
+                   [class.active-num]="i === currentPhaseIndex"
+                   [style.background]="i === currentPhaseIndex ? phase.color : (i < currentPhaseIndex ? '#10b981' : '')">
+                <span *ngIf="i < currentPhaseIndex">✓</span>
+                <span *ngIf="i >= currentPhaseIndex">{{ i + 1 }}</span>
+              </div>
+
+              <div class="phase-icon" [style.background]="phase.iconBg">
+                {{ phase.icon }}
+              </div>
+
+              <div class="phase-body">
+                <div class="phase-row">
+                  <span class="phase-name">{{ phase.name }}</span>
+                  <span class="pill"
+                    [class.en-cours]="i === currentPhaseIndex"
+                    [class.a-venir]="i > currentPhaseIndex"
+                    [class.done]="i < currentPhaseIndex">
+                    {{ i < currentPhaseIndex ? 'Terminé' : i === currentPhaseIndex ? 'En cours' : 'À venir' }}
+                  </span>
+                  <span class="phase-date">{{ phase.duration }}</span>
+                </div>
+                <div class="phase-desc">{{ phase.items[0] }}</div>
+              </div>
+
+              <svg viewBox="0 0 24 24" width="16" fill="#9ca3af">
+                <path d="M9.29 6.71a1 1 0 0 0 0 1.41L13.17 12l-3.88 3.88a1 1 0 1 0 1.41 1.41l4.59-4.59a1 1 0 0 0 0-1.41L10.7 6.7a1 1 0 0 0-1.41.01z"/>
+              </svg>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Colonne droite -->
+        <div class="right-col">
+
+          <!-- RDV -->
+          <div class="card">
+            <h3 class="card-title">📅 Prochains rendez-vous</h3>
+            <div class="rdv-item">
+              <div class="rdv-date">
+                <span class="rdv-day">20</span>
+                <span class="rdv-month">MAI</span>
+              </div>
+              <div>
+                <div class="rdv-title">Atelier Design Thinking</div>
+                <div class="rdv-meta">🕙 10:00 - 12:00 &nbsp;📍 Salle de formation 1</div>
+              </div>
+            </div>
+            <button class="btn-outline">Voir tous les rendez-vous</button>
+          </div>
+
+          <!-- Docs -->
+          <div class="card">
+            <h3 class="card-title">📁 Documents récents</h3>
+            <div class="doc-item">
+              <span class="doc-icon">📄</span>
+              <span class="doc-name">Guide de l'incubation.pdf</span>
+              <span class="doc-date">10 Mai 2025</span>
+            </div>
+            <div class="doc-item">
+              <span class="doc-icon">📄</span>
+              <span class="doc-name">Business Model Canvas.pdf</span>
+              <span class="doc-date">8 Mai 2025</span>
+            </div>
+            <div class="doc-item">
+              <span class="doc-icon">📄</span>
+              <span class="doc-name">Charte de l'incubé.pdf</span>
+              <span class="doc-date">5 Mai 2025</span>
+            </div>
+            <button class="btn-outline">Voir tous les documents</button>
+          </div>
+
+          <!-- Aide -->
+          <div class="card">
+            <h3 class="card-title">💬 Besoin d'aide ?</h3>
+            <p class="aide-text">Notre équipe est là pour vous accompagner</p>
+            <button class="btn-primary">Contacter le support</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
