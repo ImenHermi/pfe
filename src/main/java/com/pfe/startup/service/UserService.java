@@ -1,59 +1,59 @@
 package com.pfe.startup.service;
 
-import com.pfe.startup.entity.*;
-import com.pfe.startup.repository.*;
-
+import com.pfe.startup.entity.User;
+import com.pfe.startup.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository userRepository;
-    private final PorteurRepository porteurRepository;
-    private final IncubateurRepository incubateurRepository;
-    private final AdminRepository adminRepository;
-    private final ExpertRepository expertRepository;
 
-    public UserService(UserRepository userRepository,
-                       PorteurRepository porteurRepository,
-                       IncubateurRepository incubateurRepository,
-                       AdminRepository adminRepository,
-                       ExpertRepository expertRepository) {
-
-        this.userRepository = userRepository;
-        this.porteurRepository = porteurRepository;
-        this.incubateurRepository = incubateurRepository;
-        this.adminRepository = adminRepository;
-        this.expertRepository = expertRepository;
-    }
-
-    // ===== REGISTER =====
-
-    public User register(User user) {
-
-        return userRepository.save(user);
-    }
-
-    // ===== FIND USER =====
-
+    // =========================
+    // TROUVER PAR EMAIL
+    // =========================
     public User findByEmail(String email) {
 
         return userRepository.findByEmail(email)
-                .orElse(null);
+                .orElseThrow(() ->
+                        new UsernameNotFoundException("Utilisateur non trouvé")
+                );
     }
 
-    // ===== LOGIN =====
+    // =========================
+    // AJOUTER USER
+    // =========================
+    public User save(User user) {
+        return userRepository.save(user);
+    }
 
-    public User login(String email, String password) {
+    // =========================
+    // TOUS LES USERS
+    // =========================
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
 
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+    // =========================
+    // USER PAR ID
+    // =========================
+    public User getUserById(Long id) {
 
-        if (!user.getPassword().equals(password)) {
-            throw new RuntimeException("Invalid password");
-        }
+        return userRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("User introuvable")
+                );
+    }
 
-        return user;
+    // =========================
+    // SUPPRIMER USER
+    // =========================
+    public void deleteUser(Long id) {
+        userRepository.deleteById(id);
     }
 }

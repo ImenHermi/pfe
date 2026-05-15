@@ -1,8 +1,10 @@
 package com.pfe.startup.entity;
 
 public enum Role {
-    PORTEUR,
+
+    ADMIN,
     INCUBATEUR,
     EXPERT,
-    ADMIN
+    PORTEUR
+
 }

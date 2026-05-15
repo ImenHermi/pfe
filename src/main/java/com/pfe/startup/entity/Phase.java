@@ -1,28 +1,28 @@
 package com.pfe.startup.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "phases")
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Phase {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private int numero;
+    private Integer numero;
+    private String  mois;
+    private String  titre;
+    private String  icone;
+    private String  couleur;
 
-    private String mois;
-
-    private String titre;
-
-    private String icone;
-
-    @Column(length = 2000)
+    @Column(length = 3000)
     private String description;
 
-    private String couleur;
+    @JsonIgnore
+    @ManyToOne
+    @JoinColumn(name = "incubateur_id")
+    private User incubateur;  // ← User au lieu de Incubateur
 }
